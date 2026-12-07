@@ -1,0 +1,112 @@
+{
+  "task": "Mjlab-HD1910-M6-ground-pick-MicroDuck",
+  "onnx": "/Users/zhangpengshen/Documents/Microduck-Lab/upstream/DuckBuddy/training/policies/hd1910_m6_ground-pick_8497.onnx",
+  "onnx_sha256": "da26951cb23b01c3af38d100f16c69df8b82fd6179625c73606602158904e948",
+  "trials": 8,
+  "successes": 8,
+  "mouth_max_m": 0.05,
+  "duration_s": 6.0,
+  "control_dt": 0.02,
+  "seed_base": 4101,
+  "conditions": "phase-clock ground-pick; full DR retained; no pushes; per-trial fresh seed.",
+  "acceptance_threshold": 5,
+  "acceptance_met": true,
+  "trials_detail": [
+    {
+      "trial": 0,
+      "seed": 4101,
+      "success": true,
+      "min_mouth_z_m": 0.0044,
+      "got_low": true,
+      "returned_after_low": true,
+      "return_time_s": 2.64,
+      "final_gravity_z": -0.699,
+      "final_trunk_height_m": 0.088,
+      "feet_down_frac": 0.993
+    },
+    {
+      "trial": 1,
+      "seed": 4102,
+      "success": true,
+      "min_mouth_z_m": 0.0046,
+      "got_low": true,
+      "returned_after_low": true,
+      "return_time_s": 1.94,
+      "final_gravity_z": -0.961,
+      "final_trunk_height_m": 0.0981,
+      "feet_down_frac": 0.997
+    },
+    {
+      "trial": 2,
+      "seed": 4103,
+      "success": true,
+      "min_mouth_z_m": 0.0056,
+      "got_low": true,
+      "returned_after_low": true,
+      "return_time_s": 3.76,
+      "final_gravity_z": -0.686,
+      "final_trunk_height_m": 0.0906,
+      "feet_down_frac": 0.997
+    },
+    {
+      "trial": 3,
+      "seed": 4104,
+      "success": true,
+      "min_mouth_z_m": 0.0043,
+      "got_low": true,
+      "returned_after_low": true,
+      "return_time_s": 1.26,
+      "final_gravity_z": -1.007,
+      "final_trunk_height_m": 0.1157,
+      "feet_down_frac": 0.993
+    },
+    {
+      "trial": 4,
+      "seed": 4105,
+      "success": true,
+      "min_mouth_z_m": 0.005,
+      "got_low": true,
+      "returned_after_low": true,
+      "return_time_s": 3.14,
+      "final_gravity_z": -0.683,
+      "final_trunk_height_m": 0.0893,
+      "feet_down_frac": 0.993
+    },
+    {
+      "trial": 5,
+      "seed": 4106,
+      "success": true,
+      "min_mouth_z_m": 0.0049,
+      "got_low": true,
+      "returned_after_low": true,
+      "return_time_s": 2.64,
+      "final_gravity_z": -0.712,
+      "final_trunk_height_m": 0.0891,
+      "feet_down_frac": 0.993
+    },
+    {
+      "trial": 6,
+      "seed": 4107,
+      "success": true,
+      "min_mouth_z_m": 0.0044,
+      "got_low": true,
+      "returned_after_low": true,
+      "return_time_s": 1.18,
+      "final_gravity_z": -1.005,
+      "final_trunk_height_m": 0.1155,
+      "feet_down_frac": 0.993
+    },
+    {
+      "trial": 7,
+      "seed": 4108,
+      "success": true,
+      "min_mouth_z_m": 0.0049,
+      "got_low": true,
+      "returned_after_low": true,
+      "return_time_s": 4.4,
+      "final_gravity_z": -0.918,
+      "final_trunk_height_m": 0.101,
+      "feet_down_frac": 0.993
+    }
+  ]
+}
