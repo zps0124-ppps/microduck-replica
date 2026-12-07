@@ -294,3 +294,6 @@ for _task_id, _make_cfg, _kw, _rl_cfg, _robot_cfg in _BACKLASH_TASKS:
         rl_cfg=_rl_cfg,
         runner_cls=MicroduckOnPolicyRunner,
     )
+
+# DuckBuddy dual-model tasks (HL-2915 3S & HD-1910 2S)
+import mjlab_microduck.tasks.hl2915  # noqa: F401
