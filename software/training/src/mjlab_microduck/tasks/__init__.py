@@ -297,3 +297,15 @@ for _task_id, _make_cfg, _kw, _rl_cfg, _robot_cfg in _BACKLASH_TASKS:
 
 # DuckBuddy dual-model tasks (HL-2915 3S & HD-1910 2S)
 import mjlab_microduck.tasks.hl2915  # noqa: F401
+
+# HD-1910 light-run probe (stage-0 sweep: walk geometry saturates ~0.4 m/s;
+# run hooks air_time_adaptive/std_running/impact cap already exist)
+from .microduck_run_env_cfg import RUN_RL_CFG, make_microduck_run_env_cfg
+
+register_mjlab_task(
+    task_id="Mjlab-Run-Flat-MicroDuck-HD1910",
+    env_cfg=make_microduck_run_env_cfg(),
+    play_env_cfg=make_microduck_run_env_cfg(play=True),
+    rl_cfg=RUN_RL_CFG,
+    runner_cls=MicroduckOnPolicyRunner,
+)
