@@ -28,11 +28,13 @@ def patch_robot_control(src):
 
 
 def patch_html(src):
-    if 'data-drive="run"' in src:
+    if 'data-direction="run"' in src:
         raise ValueError("run button already present")
+    if '<button data-drive="run"' in src:
+        raise ValueError("stale data-drive run button present; remove it first")
     src = once(src, '<button class="accent" data-action="walk" disabled>启用行走</button>',
                '<button class="accent" data-action="walk" disabled>启用行走</button>\n'
-               '          <button data-drive="run" disabled>跑（按住）</button>')
+               '          <button data-direction="run" disabled>跑（按住）</button>')
     return src
 
 
