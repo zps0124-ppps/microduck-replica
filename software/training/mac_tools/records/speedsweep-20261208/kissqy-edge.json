@@ -1,0 +1,276 @@
+{
+  "task": "Mjlab-Velocity-Flat-MicroDuck-HD1910",
+  "levels": [
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55
+  ],
+  "seeds": 5,
+  "pushes": false,
+  "duration_s": 20.0,
+  "policies": {
+    "hd1910_walk_kissqy_m6_p5_8498.onnx": [
+      {
+        "target_vx": 0.3,
+        "survived": "5/5",
+        "mean_actual_vx": 0.253,
+        "mean_error": 0.047,
+        "trials": [
+          {
+            "seed": 5101,
+            "survived": true,
+            "mean_actual_vx": 0.254,
+            "error": 0.046,
+            "reasons": []
+          },
+          {
+            "seed": 5102,
+            "survived": true,
+            "mean_actual_vx": 0.255,
+            "error": 0.045,
+            "reasons": []
+          },
+          {
+            "seed": 5103,
+            "survived": true,
+            "mean_actual_vx": 0.244,
+            "error": 0.056,
+            "reasons": []
+          },
+          {
+            "seed": 5104,
+            "survived": true,
+            "mean_actual_vx": 0.257,
+            "error": 0.043,
+            "reasons": []
+          },
+          {
+            "seed": 5105,
+            "survived": true,
+            "mean_actual_vx": 0.257,
+            "error": 0.043,
+            "reasons": []
+          }
+        ]
+      },
+      {
+        "target_vx": 0.35,
+        "survived": "5/5",
+        "mean_actual_vx": 0.288,
+        "mean_error": 0.062,
+        "trials": [
+          {
+            "seed": 5101,
+            "survived": true,
+            "mean_actual_vx": 0.289,
+            "error": 0.061,
+            "reasons": []
+          },
+          {
+            "seed": 5102,
+            "survived": true,
+            "mean_actual_vx": 0.293,
+            "error": 0.057,
+            "reasons": []
+          },
+          {
+            "seed": 5103,
+            "survived": true,
+            "mean_actual_vx": 0.277,
+            "error": 0.073,
+            "reasons": []
+          },
+          {
+            "seed": 5104,
+            "survived": true,
+            "mean_actual_vx": 0.292,
+            "error": 0.058,
+            "reasons": []
+          },
+          {
+            "seed": 5105,
+            "survived": true,
+            "mean_actual_vx": 0.291,
+            "error": 0.059,
+            "reasons": []
+          }
+        ]
+      },
+      {
+        "target_vx": 0.4,
+        "survived": "5/5",
+        "mean_actual_vx": 0.32,
+        "mean_error": 0.08,
+        "trials": [
+          {
+            "seed": 5101,
+            "survived": true,
+            "mean_actual_vx": 0.318,
+            "error": 0.082,
+            "reasons": []
+          },
+          {
+            "seed": 5102,
+            "survived": true,
+            "mean_actual_vx": 0.324,
+            "error": 0.076,
+            "reasons": []
+          },
+          {
+            "seed": 5103,
+            "survived": true,
+            "mean_actual_vx": 0.305,
+            "error": 0.095,
+            "reasons": []
+          },
+          {
+            "seed": 5104,
+            "survived": true,
+            "mean_actual_vx": 0.323,
+            "error": 0.077,
+            "reasons": []
+          },
+          {
+            "seed": 5105,
+            "survived": true,
+            "mean_actual_vx": 0.331,
+            "error": 0.069,
+            "reasons": []
+          }
+        ]
+      },
+      {
+        "target_vx": 0.45,
+        "survived": "5/5",
+        "mean_actual_vx": 0.348,
+        "mean_error": 0.102,
+        "trials": [
+          {
+            "seed": 5101,
+            "survived": true,
+            "mean_actual_vx": 0.348,
+            "error": 0.102,
+            "reasons": []
+          },
+          {
+            "seed": 5102,
+            "survived": true,
+            "mean_actual_vx": 0.357,
+            "error": 0.093,
+            "reasons": []
+          },
+          {
+            "seed": 5103,
+            "survived": true,
+            "mean_actual_vx": 0.327,
+            "error": 0.123,
+            "reasons": []
+          },
+          {
+            "seed": 5104,
+            "survived": true,
+            "mean_actual_vx": 0.35,
+            "error": 0.1,
+            "reasons": []
+          },
+          {
+            "seed": 5105,
+            "survived": true,
+            "mean_actual_vx": 0.356,
+            "error": 0.094,
+            "reasons": []
+          }
+        ]
+      },
+      {
+        "target_vx": 0.5,
+        "survived": "5/5",
+        "mean_actual_vx": 0.369,
+        "mean_error": 0.131,
+        "trials": [
+          {
+            "seed": 5101,
+            "survived": true,
+            "mean_actual_vx": 0.368,
+            "error": 0.132,
+            "reasons": []
+          },
+          {
+            "seed": 5102,
+            "survived": true,
+            "mean_actual_vx": 0.381,
+            "error": 0.119,
+            "reasons": []
+          },
+          {
+            "seed": 5103,
+            "survived": true,
+            "mean_actual_vx": 0.351,
+            "error": 0.149,
+            "reasons": []
+          },
+          {
+            "seed": 5104,
+            "survived": true,
+            "mean_actual_vx": 0.37,
+            "error": 0.13,
+            "reasons": []
+          },
+          {
+            "seed": 5105,
+            "survived": true,
+            "mean_actual_vx": 0.376,
+            "error": 0.124,
+            "reasons": []
+          }
+        ]
+      },
+      {
+        "target_vx": 0.55,
+        "survived": "5/5",
+        "mean_actual_vx": 0.399,
+        "mean_error": 0.151,
+        "trials": [
+          {
+            "seed": 5101,
+            "survived": true,
+            "mean_actual_vx": 0.4,
+            "error": 0.15,
+            "reasons": []
+          },
+          {
+            "seed": 5102,
+            "survived": true,
+            "mean_actual_vx": 0.421,
+            "error": 0.129,
+            "reasons": []
+          },
+          {
+            "seed": 5103,
+            "survived": true,
+            "mean_actual_vx": 0.359,
+            "error": 0.191,
+            "reasons": []
+          },
+          {
+            "seed": 5104,
+            "survived": true,
+            "mean_actual_vx": 0.397,
+            "error": 0.153,
+            "reasons": []
+          },
+          {
+            "seed": 5105,
+            "survived": true,
+            "mean_actual_vx": 0.417,
+            "error": 0.133,
+            "reasons": []
+          }
+        ]
+      }
+    ]
+  }
+}
