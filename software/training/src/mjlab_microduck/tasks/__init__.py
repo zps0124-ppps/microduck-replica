@@ -309,3 +309,17 @@ register_mjlab_task(
     rl_cfg=RUN_RL_CFG,
     runner_cls=MicroduckOnPolicyRunner,
 )
+
+# HD-1910 butt walk (seated scoot) — microdock-v2 port, see env cfg docstring
+from .microduck_butt_walk_hd1910_env_cfg import (
+    MicroduckButtWalkHd1910RlCfg,
+    make_microduck_butt_walk_hd1910_env_cfg,
+)
+
+register_mjlab_task(
+    task_id="Mjlab-ButtWalk-Flat-MicroDuck-HD1910",
+    env_cfg=make_microduck_butt_walk_hd1910_env_cfg(),
+    play_env_cfg=make_microduck_butt_walk_hd1910_env_cfg(play=True),
+    rl_cfg=MicroduckButtWalkHd1910RlCfg,
+    runner_cls=MicroduckOnPolicyRunner,
+)
