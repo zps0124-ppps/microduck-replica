@@ -2,9 +2,14 @@
 
 Read this when you need to know where things live or how to run a service/tool.
 
-## Onboard runtime lives elsewhere
+## Onboard runtime lives elsewhere (two lines — don't mix them up)
 
-`robotd` / `padd` / `mediad` (the duck's control program) are **not vendored here**. They are a fork of `pollen-robotics/microduck` at **`fanhao375/Microduck-kissqy`** (Apache-2.0), with Feetech HD-1910 servo bus, I²C IMU module, gyro fusion, and UDP gamepad added on top of official 0.15.1. The branch/commit a given image uses is pinned in `software/image/README.md`. The older first-attempt Feetech backend (official 0.14.1, `feetech` branch of `fanhao375/microduck`) is historical reference only — `cargo test -p duck-control -p robotd-params -p robotd`.
+`robotd` / `padd` are **not vendored here**.
+
+- **Current working duck (the one on the bench):** Orange Pi Zero 3W, DuckBuddy-derived image (r14+). Its runtime + web console come from **`Animan-AI/DuckBuddy`** — pinned sparse clone at lab-relative `../upstream/DuckBuddy` @ `2348b50` (`training/`, `robotd/src/`, `duck-control/src/`, `robotd-params/src/` all checked out there). Board layout: `~/robot/{duck.toml, active.toml→duck.toml, walk*.toml, policies/, robotd-runtime/hd1910/robotd}`, console at `~/duckweb/` served on :8088, services `robotd-dev` / `duckweb-dev` (user systemd).
+- **Older Radxa Zero 3W line (replica images R17/V164-era):** runtime from fork `fanhao375/Microduck-kissqy` (pollen 0.15.1 + Feetech bus + I²C IMU + UDP pad), pinned in `software/image/README.md`. The Sept `feetech` branch of `fanhao375/microduck` is historical.
+
+When reading runtime behavior for the bench duck, read `upstream/DuckBuddy/robotd/src/*` — e.g. `control.rs` (per-skill action scale, `kissqy_skill_passthrough` filter bypass, mouth target gated on `driving`).
 
 ## software/ — separate services
 

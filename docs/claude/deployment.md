@@ -23,6 +23,15 @@ The on-duck console served by `duckweb-dev` is `~/duckweb/duckconsole.py` + `rob
 - Patch script: `software/training/mac_tools/patch_console_roulade.py` (example: 前滚翻 → `robot.do {"skill":"roulade"}`). Back up the two files, replace, `systemctl --user restart duckweb-dev`.
 - Verify reach without motion: start robotd-dev (torque OFF), POST `/api/console/action` (needs `Origin: http://<Host>` + JSON) → robotd response proves the request arrived; no enable = no motion.
 
+## Mouth control (learned the hard way, 2026-12-08)
+
+- Mouth = servo index **9** in the 15-joint array (between head_roll and right_hip_yaw); the 14-D policy never touches it. Positions: `MOUTH_CLOSED=-5°`, `MOUTH_OPEN=+30°` (`duck-control/src/model.rs`).
+- Config: `[bus] mouth_torque` gates powering; with `mouth_torque=false, mouth_wake=true` the servo is limp except during speech → mouth never moves for skills. Set **`mouth_torque=true`** on the bench duck.
+- IPC `robot.mouth {"open":0..1}` sets an intent, but the control loop only writes the mouth target when **`driving`=enabled ∧ bringup=Ready ∧ controller ∧ !limp_fall** (`robotd/src/main.rs ~2939`). A fallen/held robot ignores mouth commands — check `safety.fallen` in `robot.state` first.
+- Console wiring (in `robot_control.py`): pick opens mouth `0.8` + a **1.5 s daemon Timer** auto-closes; stand/relax/stop close it (pick exempted — blanket close ran after open and undid it).
+- Also deployed: `/api/console/robotd` route + 启动/停止机器人 buttons (calls `systemctl --user start/stop robotd-dev`; pattern copied from the camera route).
+- **Diagnose like this:** subscribe `robot.state` and print `targets/joints/currents_ma` index 9 before/after a `robot.mouth` call — a target that never changes = `driving=false`, not a dead IPC.
+
 ## Baseline & records
 
 A sealed file-level board baseline (configs + policies + binaries + sha256 + manifest) is the rollback reference; keep it outside Git (large/private). Deployment logs with install/rollback steps live in `Microduck-Lab/deploy-logs/` and `software/training/mac_tools/records/`.
