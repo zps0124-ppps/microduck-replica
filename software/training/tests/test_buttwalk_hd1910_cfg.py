@@ -79,6 +79,22 @@ def test_yaw_hold_fix_round2():
     assert "POSITIVE" in (bw.yaw_rate_error_l1.__doc__ or "")
 
 
+def test_round2_reward_tuning():
+    """Round-2: kill the 'sit still' basin + strengthen stroke discovery."""
+    from mjlab_microduck.tasks.microduck_butt_walk_hd1910_env_cfg import (
+        TRACK_LIN_STD, PROGRESS_LIN_WEIGHT, SEATED_LEG_POSE_WEIGHT)
+    cfg = make_microduck_butt_walk_hd1910_env_cfg()
+    # Tighter tracking std: doing nothing at cmd=-0.04 earns <10% (was 37%)
+    assert TRACK_LIN_STD <= 0.03
+    import math
+    idle_fraction = math.exp(-(0.04 / TRACK_LIN_STD) ** 2)
+    assert idle_fraction < 0.10, f"idle still earns {idle_fraction:.0%}"
+    # Stronger progress gradient
+    assert cfg.rewards["progress_lin"].weight == PROGRESS_LIN_WEIGHT >= 3.0
+    # Looser leg pose for stroke freedom
+    assert cfg.rewards["seated_leg_pose"].weight == SEATED_LEG_POSE_WEIGHT <= 0.35
+
+
 def test_rl_cfg_isolated():
     assert MicroduckButtWalkHd1910RlCfg.experiment_name == "microduck_hd1910_buttwalk"
 

@@ -145,8 +145,14 @@ _LEG_ACTUATORS = r"^(left|right)_(hip_yaw|hip_roll|hip_pitch|knee|ankle)$"
 CURRICULUM_CAP = int(os.environ.get("MICRODUCK_BW_CURRICULUM_CAP", "1500"))
 _OWN_CURRICULA = ("seat_friction_range",)
 
-TRACK_LIN_STD = 0.04                     # errors that matter at docking speeds (~0.05 m/s)
+TRACK_LIN_STD = 0.025                    # ROUND-2: tightened from 0.04. At cmd=-0.04, v=0
+                                         # earns exp(-(0.04/0.025)^2)=8% instead of 37%.
+                                         # Kills the "sit still and collect base reward" basin.
 TRACK_ANG_STD = 0.25
+PROGRESS_LIN_WEIGHT = 3.0                # ROUND-2: was 2.0. Stronger discovery gradient for
+                                         # the backward stroke (the main failure of round 1).
+SEATED_LEG_POSE_WEIGHT = 0.3             # ROUND-2: was 0.5. Looser leg constraint gives the
+                                         # push-retract stroke more freedom to emerge.
 
 
 def make_microduck_butt_walk_hd1910_env_cfg(play: bool = False, rough: bool = False):
@@ -225,7 +231,7 @@ def make_microduck_butt_walk_hd1910_env_cfg(play: bool = False, rough: bool = Fa
         params={"command_name": "twist", "std": TRACK_ANG_STD})
     if ENABLE_PROGRESS:
         cfg.rewards["progress_lin"] = RewardTermCfg(
-            func=bw.command_progress, weight=2.0,
+            func=bw.command_progress, weight=PROGRESS_LIN_WEIGHT,
             params={"command_name": "twist", "axis": "lin_x", "min_cmd": 0.01})
         # ROUND-1 LESSON (2026-12-09): progress_ang on the tiny ±0.05 wz range is a
         # reward hole — actual/command clips to +1 for a full spin at a near-zero
@@ -251,7 +257,7 @@ def make_microduck_butt_walk_hd1910_env_cfg(play: bool = False, rough: bool = Fa
         params={"max_height": SEATED_Z_SOFT})
     # Loose seated leg pose: legs stay folded forward without blocking the stroke.
     cfg.rewards["seated_leg_pose"] = RewardTermCfg(
-        func=microduck_mdp.pose_target_match, weight=0.5,
+        func=microduck_mdp.pose_target_match, weight=SEATED_LEG_POSE_WEIGHT,
         params={"std": 0.6, "joint_indices": _LEG_JOINTS,
                 "target_overrides": SITTING_TARGET_OVERRIDES})
     if ENABLE_SEATED_UPRIGHT:
