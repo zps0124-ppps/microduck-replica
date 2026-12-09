@@ -69,6 +69,16 @@ def test_resets_always_seated():
     assert gs["face_up_prob"] == 0.0 and gs["face_down_prob"] == 0.0
 
 
+def test_yaw_hold_fix_round2():
+    # Round-1 lesson: progress_ang on a tiny wz range pays a full spin (clip to 1).
+    cfg = make_microduck_butt_walk_hd1910_env_cfg()
+    assert "progress_ang" not in cfg.rewards
+    yaw = cfg.rewards["yaw_rate_l1"]
+    assert yaw.func is bw.yaw_rate_error_l1 and yaw.weight > 0.0
+    # self-negating helper → positive weight (AGENTS sign convention)
+    assert "POSITIVE" in (bw.yaw_rate_error_l1.__doc__ or "")
+
+
 def test_rl_cfg_isolated():
     assert MicroduckButtWalkHd1910RlCfg.experiment_name == "microduck_hd1910_buttwalk"
 

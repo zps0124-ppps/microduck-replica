@@ -85,6 +85,11 @@ ENABLE_SEATED_UPRIGHT = os.environ.get("MICRODUCK_BW_UPRIGHT", "1") != "0"
 SEATED_UPRIGHT_STD = float(os.environ.get("MICRODUCK_BW_UPRIGHT_STD", "0.07"))
 SEATED_UPRIGHT_WEIGHT = float(os.environ.get("MICRODUCK_BW_UPRIGHT_WEIGHT", "1.5"))
 TILT_L1_WEIGHT = float(os.environ.get("MICRODUCK_BW_TILT_L1", "0"))
+# Heading hold while scooting. ROUND-1 FIX: default ON at 1.0 (was 0 = off like the
+# playground's dock release, whose ±0.3 yaw commands kept progress_ang honest; with
+# our ±0.05 range the Gaussian track term alone went flat near the spin the seat
+# friction induces). The linear L1 keeps slope at any yaw error.
+YAW_L1_WEIGHT = float(os.environ.get("MICRODUCK_BW_YAW_L1", "1.0"))
 PITCH_TARGET_DEG = float(os.environ.get("MICRODUCK_BW_PITCH_TARGET", "3.0"))
 PITCH_L1_WEIGHT = float(os.environ.get("MICRODUCK_BW_PITCH_L1", "0"))
 REST_PITCH_WEIGHT = float(os.environ.get("MICRODUCK_BW_REST_PITCH", "0"))
@@ -222,9 +227,16 @@ def make_microduck_butt_walk_hd1910_env_cfg(play: bool = False, rough: bool = Fa
         cfg.rewards["progress_lin"] = RewardTermCfg(
             func=bw.command_progress, weight=2.0,
             params={"command_name": "twist", "axis": "lin_x", "min_cmd": 0.01})
-        cfg.rewards["progress_ang"] = RewardTermCfg(
-            func=bw.command_progress, weight=1.0,
-            params={"command_name": "twist", "axis": "ang_z", "min_cmd": 0.02})
+        # ROUND-1 LESSON (2026-12-09): progress_ang on the tiny ±0.05 wz range is a
+        # reward hole — actual/command clips to +1 for a full spin at a near-zero
+        # yaw command, so the duck spun its seat (error_vel_yaw 1.35 rad/s at iter
+        # 1999). Dropped. Heading is held instead by track_angular_velocity plus the
+        # linear yaw L1 below (playground's own cure for "slow scoots settle into a
+        # spin when the Gaussian goes flat").
+    if YAW_L1_WEIGHT > 0:
+        cfg.rewards["yaw_rate_l1"] = RewardTermCfg(
+            func=bw.yaw_rate_error_l1, weight=YAW_L1_WEIGHT,
+            params={"command_name": "twist"})
     cfg.rewards["still_at_zero"] = RewardTermCfg(
         func=microduck_mdp.stillness_at_zero_command, weight=1.0,
         params={"command_name": "twist", "command_threshold": 0.01, "vel_std": 0.03})
