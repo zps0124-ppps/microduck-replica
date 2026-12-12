@@ -1,0 +1,33 @@
+--- a/mujoco_warp/_src/solver.py
++++ b/mujoco_warp/_src/solver.py
+@@ -1952,6 +1952,16 @@
+ 
+ 
+ @wp.kernel
++def _hd1910_clear_unsolved_force(
++  done: wp.array[bool],
++  force: wp.array2d[float],
++):
++  world, dof = wp.tid()
++  if not done[world]:
++    force[world, dof] = 0.0
++
++
++@wp.kernel
+ def update_constraint_init_qfrc_constraint_sparse(
+   # Data in:
+   nefc_in: wp.array[int],
+@@ -2186,7 +2196,12 @@
+ 
+   # qfrc_constraint = efc_J.T @ efc_force
+   if m.is_sparse:
+-    d.qfrc_constraint.zero_()
++    wp.launch(
++      _hd1910_clear_unsolved_force,
++      dim=(d.nworld, m.nv),
++      inputs=[ctx.done],
++      outputs=[d.qfrc_constraint],
++    )
+     wp.launch(
+       update_constraint_init_qfrc_constraint_sparse,
+       dim=(d.nworld, d.njmax),
